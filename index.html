@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(100, 200, 255, 0.4);
+      border-radius: 50%;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      max-width: 600px;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .check-circle {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #00c853, #69f0ae);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem;
+      box-shadow: 0 0 40px rgba(0, 200, 83, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(0, 200, 83, 0.5); }
+      50%       { box-shadow: 0 0 70px rgba(0, 200, 83, 0.8); }
+    }
+
+    .check-circle svg {
+      width: 50px;
+      height: 50px;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: drawCheck 0.6s ease-out 0.4s forwards;
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #ffffff, #90caf9, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 50px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.4);
+      letter-spacing: 0.3px;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+    }
+
+    .whatsapp-btn:active {
+      transform: translateY(0);
+    }
+
+    .whatsapp-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #00c853, #64b5f6);
+      border-radius: 2px;
+      margin: 0 auto 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <div class="check-circle">
+      <svg viewBox="0 0 52 52">
+        <polyline points="14,27 22,35 38,17" />
+      </svg>
+    </div>
+
+    <h1>Thank You!</h1>
+    <div class="divider"></div>
+
+    <p>
+      We appreciate your interest.<br />
+      Tap the button below and let's talk — we're ready to help you right now.
+    </p>
+
+    <a
+      class="whatsapp-btn"
+      href="https://api.whatsapp.com/send?phone=258867130294&text=I%20want%20the%20System"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15
+          -.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075
+          -.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059
+          -.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52
+          .149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52
+          -.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51
+          -.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372
+          -.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074
+          .149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625
+          .712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413
+          .248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.531 5.845L.057 23.486
+          a.75.75 0 0 0 .916.948l5.85-1.53A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12
+          S18.627 0 12 0zm0 21.75a9.712 9.712 0 0 1-4.95-1.352l-.355-.21-3.676.963.98-3.58
+          -.23-.368A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12
+          S17.385 21.75 12 21.75z"/>
+      </svg>
+      Click here to get your access
+    </a>
+  </div>
+
+  <script>
+    // ---------- particles ----------
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (6 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+      container.appendChild(p);
+    }
+
+    // ---------- Pushcut — one notification per device ----------
+    const STORAGE_KEY = 'notify_sent_v1';
+    const WEBHOOK     = 'https://api.pushcut.io/IyhuwOWQwY08p_tgBZ6bh/notifications/MyNotification';
+
+    if (!localStorage.getItem(STORAGE_KEY)) {
+      fetch(WEBHOOK, { method: 'POST' })
+        .then(r => {
+          if (r.ok) localStorage.setItem(STORAGE_KEY, '1');
+        })
+        .catch(() => {}); // silent fail — don't break the page
+    }
+  </script>
+</body>
+</html>
